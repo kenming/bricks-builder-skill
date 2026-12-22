@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/integrations/woocommerce.md"
 pageType: "hub"
 section: "integrations"
 category: "woocommerce"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Bricks includes dedicated WooCommerce elements and template workflows so you can build the full storefront experience visually while still working with WooCommerce data and hooks.
 

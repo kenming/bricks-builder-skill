@@ -12,6 +12,8 @@ Query controls vary by element, object type, integration, and Bricks version.
 
 Do not assume WooCommerce or custom-field relationships are universal core object types. Feature flags and integrations can add controls and behavior.
 
+For Bricks 2.5+ Global Filters, distinguish the shared filter definition from the filter element's own target query and presentation. Verify linked filter types and permissions; same-definition filters targeting the same query synchronize, while separate queries retain independent selections. For Geolocation filters, verify the coordinate provider, object type, index freshness, and behavior with missing coordinates or denied device-location access. Use the active schema rather than copying settings from another filter.
+
 ## Forms
 
 Form fields and submit actions are repeaters with type-specific settings. Available actions can depend on site settings and integrations.
@@ -20,6 +22,8 @@ Form fields and submit actions are repeaters with type-specific settings. Availa
 2. Inspect only its generated settings.
 3. Verify server-side validation/action hooks in the active version.
 4. Test success, validation failure, authorization failure, upload failure, and repeated submission.
+
+When upgrading to Bricks 2.5+, retest custom checkbox/radio CSS and JavaScript against the fieldset/legend markup. Select fields accept one value by default; a trusted custom multi-select requires field-scoped opt-in through the documented `bricks/form/select/allow_multiple` filter (three arguments, verified in 2.5.1). Do not enable it globally or accept non-scalar input.
 
 Treat all submitted values as untrusted. Sanitize by destination, validate permissions and nonces where applicable, restrict uploads, and keep credentials outside element data and public repositories.
 

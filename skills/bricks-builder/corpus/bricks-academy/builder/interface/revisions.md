@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/interface/revisions.md"
 pageType: "article"
 section: "builder"
 category: "interface"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Page and template revisions are recovery copies of saved Bricks elements and page settings. [Drafts](/builder/interface/drafts/) and [Site Versions](/builder/interface/site-versions/) hold pending changes before publishing.
 

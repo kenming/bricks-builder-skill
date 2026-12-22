@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/elements/general/accordio
 pageType: "article"
 section: "builder"
 category: "elements"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The Accordion element creates collapsible content sections with titles and expandable content.
 

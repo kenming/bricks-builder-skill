@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/integrations.md"
 pageType: "hub"
 section: "integrations"
 category: ""
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The Integrations section brings together Bricks guides for third-party platforms, plugins, and external services that commonly shape real production projects.
 

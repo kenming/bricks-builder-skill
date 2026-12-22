@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/styling/hover-styles.md"
 pageType: "article"
 section: "builder"
 category: "styling"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Bring your site to life and boost visitor engagement by styling the hover state of any interactive element.
 

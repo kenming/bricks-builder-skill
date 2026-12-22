@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/elements/general/map-conn
 pageType: "article"
 section: "builder"
 category: "elements"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The **Map Connector** works with the Google [Map](/builder/elements/general/map/) element and, starting with **Bricks 2.5**, [Map (Leaflet)](/builder/elements/general/map-leaflet/) when **Sync with query** is enabled. Place **one Map Connector inside each item** of the query loop that should produce a marker.
 

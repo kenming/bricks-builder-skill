@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/hooks/filters/filter-bu
 pageType: "article"
 section: "developer"
 category: "hooks"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 This filter allows you to add new controls to the Page Settings or Template Settings panels in the builder.
 

@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/hooks/filters/filter-st
 pageType: "article"
 section: "developer"
 category: "hooks"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Place and customize the following filter to display a different set of web-safe fonts in the typography control.
 

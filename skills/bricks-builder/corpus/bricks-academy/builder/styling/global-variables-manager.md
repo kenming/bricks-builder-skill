@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/styling/global-variables-
 pageType: "article"
 section: "builder"
 category: "styling"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The Global Variables Manager lets you create and maintain reusable CSS custom properties in Bricks.
 
@@ -110,6 +110,14 @@ When a variable is renamed, Bricks updates Bricks-managed references from `var(-
 :::note
 Variable rename updates apply to Bricks-managed data. A `var(--old-name)` typed into an element's **Custom CSS** field keeps the old name, and so does CSS written outside Bricks-managed settings. Update those references manually.
 :::
+
+### If a rename cannot finish {#rename-recovery}
+
+In Bricks 2.5, updating variable references can continue across several save requests. Wait for **Save** to finish before leaving the Builder. If Bricks reports that a pending rename or stylesheet update was retained, save again to retry the remaining work.
+
+A repair notice can list affected locations as `site:post` IDs. Keep those IDs and the full message when investigating the affected pages or contacting support. Bricks retains compatibility aliases while some references still need repair, so old names can continue resolving during recovery.
+
+Until repair or compatibility-stylesheet cleanup completes, Bricks may block adding, removing, or renaming variables or palette colors, and imports that include those resources. Existing value changes and unrelated edits can still be saved when the repair notice permits them. Finish the retained work before attempting another identity change. **Force Save** is not a way to bypass this recovery guard.
 
 ## Categories
 

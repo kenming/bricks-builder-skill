@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/guides/asset-loading.md
 pageType: "article"
 section: "developer"
 category: "guides"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 "Performance" being one of Bricks' three pillars, Bricks only loads many frontend assets when they are needed on the current page.
 

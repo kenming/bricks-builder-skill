@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Refreshed the Academy snapshot to 851 documents, 760 local images, and 78 external embeds, including the new media-folder provider and tag-specific Dynamic Data hook pages.
+- Reviewed Bricks 2.5.1 source and updated development guidance for draft/shared-live safeguards, global data revisions, Global Filters and Geolocation, component properties, Custom CSS selector scope, form validation, and tag-specific rendering. Active-version and runtime checks remain required.
 - Defined optional interoperability with official Bricks Skills while preserving standalone operation, local-first knowledge lookup, and independent maintenance.
 - Clarified capability-aware Abilities routing, runtime version checks, safe fallback boundaries, and reuse of verification results.
 - Documented the relationship with official Bricks Skills in both English and Traditional Chinese READMEs.

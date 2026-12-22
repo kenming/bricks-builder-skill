@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/features/global-import-ex
 pageType: "article"
 section: "builder"
 category: "features"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Global Import / Export lets you move selected Bricks global data between sites through one ZIP package.
 

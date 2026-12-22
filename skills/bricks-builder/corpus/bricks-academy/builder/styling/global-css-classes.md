@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/styling/global-css-classe
 pageType: "article"
 section: "builder"
 category: "styling"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 A global CSS class is a reusable Bricks style target. Instead of styling one element's ID only, you create a class, assign it to one or more elements, and edit the class visually with the same controls you use for element styling.
 
@@ -108,6 +108,12 @@ A common pattern is:
 When two classes set the same property with similar specificity, normal CSS cascade rules decide the final value. Avoid relying on conflicting class definitions as your main workflow. It is clearer to keep each class focused.
 
 Starting in Bricks 2.4, admins can enable **Output global class CSS in Class Manager order** under [Bricks settings](/builder/setup/settings/#miscellaneous). When enabled, same-specificity global class rules follow the class order in the Class Manager. When disabled, Bricks uses the previous output order based on how classes are encountered on rendered elements.
+
+## Classes within component variants {#component-variants}
+
+While editing a component, select a variant other than **Base**, then activate a global class. Style changes apply to matching elements within that variant. Base instances and elements outside the variant keep the class's base styles.
+
+These overrides are shared by instances using the same class and variant. See [Style a global class within a variant](/builder/features/components/#variant-classes) for the workflow and how duplicated components share these styles.
 
 ## Pseudo classes and custom selectors
 
@@ -233,7 +239,7 @@ Check these first:
 
 ### I changed a class and many elements changed
 
-That is expected. A global class is reusable. If only one element should change, clear the active class and style the element ID instead, or create a more specific modifier class.
+A global class shares its styles across elements. For a change to one element, clear the active class and style the element ID, or create a modifier class. Within a [component variant](#component-variants), class overrides apply to matching elements using that variant.
 
 ### I cannot create or edit a class
 

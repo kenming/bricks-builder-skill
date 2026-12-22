@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/setup/requirements.md"
 pageType: "article"
 section: "builder"
 category: "setup"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 This article covers the recommended server limits and browser compatibility for Bricks, plus how to fix common limits. The [Installation and setup](/getting-started/installation-setup/) guide links here when you need the full checklist or troubleshooting.
 
@@ -18,6 +18,8 @@ Below are the baseline server limits and compatibility recommendations for runni
 - WordPress memory limit: min. 64 MB (recommended: 512 MB)
 - Max file upload size: min. 64 MB
 - Modern browser: Use a current version of Chrome, Firefox, Safari, or Microsoft Edge when editing your website with Bricks. Older browsers (e.g. Internet Explorer) lack support for some of the more advanced builder features.
+
+In Bricks 2.5, saving custom fonts requires InnoDB for the tables involved in the save. See [Font Manager troubleshooting](/builder/styling/font-manager/#custom-fonts-could-not-be-saved-safely) for the table names and what to ask your host to check.
 
 :::note
 *Bricks is a self-hosted solution that you download & install on your own WordPress website!*

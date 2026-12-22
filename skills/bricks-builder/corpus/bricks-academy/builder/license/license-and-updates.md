@@ -6,13 +6,11 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/license/license-and-updat
 pageType: "article"
 section: "builder"
 category: "license"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 For first-time installation and activation, follow [Installation and setup](/getting-started/installation-setup/).
 
 This article covers **automatic updates**, **staging and safe updates**, **which URLs count toward your license**, and **managing activations** in your Bricks account.
-
-Your Bricks account and downloads live at [my.bricksbuilder.io](https://my.bricksbuilder.io/) (same destination the theme uses for remote services).
 
 ## Define the license key in wp-config.php {#constant}
 
@@ -38,7 +36,9 @@ If you have activated your Bricks license key on your site, you'll automatically
 
 ![](imgs/bricks-wp-dashboard-how-to-update-c92fa4e105.png)
 
-You can also always manually download the latest version from your Bricks account at [https://my.bricksbuilder.io/](https://my.bricksbuilder.io/) as a ZIP file.
+For a manual update, open [Downloads](https://my.bricksbuilder.io/#/downloads) in your Bricks account and download the latest ZIP file. To download an older release, go to **Previous versions** and click **Download ZIP** next to the version you need.
+
+When a **Testing release** is available, you’ll find it under **Additional downloads**. Install it only on a test site.
 
 ### Test on staging & read the changelog
 
@@ -54,14 +54,17 @@ This way you know exactly what changed, if any adjustments or steps need to be p
 
 These rules are enforced by the Bricks account/licensing service. During license activation, validation, and update checks, the Bricks theme sends the current site/license data, including the site URL/domain and Bricks version, to the licensing service. The service then decides whether a URL counts toward your license limit.
 
-Bricks classifies sites matching the following URL patterns as local, staging, or intranet installations for licensing purposes. These installations do not count against your license activation limit. This classification does not necessarily describe how a site is used.
+On [Activated sites](https://my.bricksbuilder.io/#/sites), Bricks labels each site **Live**, **Staging**, or **Local**. Only active live sites use a license slot.
+
+Bricks checks the hostname only. It matches complete parts of the hostname separated by dots and ignores the URL path. For example, `staging.yoursite.com` qualifies as staging, but `example.com/staging` does not.
 
 **Local URLs:**
 
-- `192.168.x.x`
+- `192.168.x.x` (IP addresses only)
 - `127.0.0.1`
-- `localhost` (includes)
+- `localhost` and its subdomains, such as `shop.localhost`. A domain like `mylocalhost.com` does not qualify.
 - `.local` (top-level domain)
+- `ddev.site` and its subdomains (e.g. `shop.ddev.site`)
 - `.test` (top-level domain)
 - `.wip` (top-level domain)
 
@@ -69,13 +72,11 @@ Bricks classifies sites matching the following URL patterns as local, staging, o
 
 **Staging URLs:**
 
-- Staging subdomains (dev, staging, test)
-  - `dev.yoursite.com`
-  - `staging.yoursite.com`
-  - `test.yoursite.com`
+- `dev` or `test` as a complete subdomain label, as in `dev.yoursite.com` or `test.yoursite.com`. A domain like `mydev.com` does not qualify.
+- `staging` as a complete label anywhere in the hostname, as in `shop.staging.yoursite.com`
 - BlogVault: `.wpstage.net`
 - Cloudways: `.cloudwaysapps.com` & `.cloudwayssites.com`
-- DreamHost / DreamPress: `.stage.site` & `.dream.press`
+- DreamHost / DreamPress: `.stage.site`, `.dream.press`, and subdomains of `dreamhosters.com`
 - Flywheel: `.mysites.io` & `.flywheelsites.com`
 - GoDaddy: `.myftpupload.com`
 - Hostinger: `.hostingersite.com`
@@ -85,6 +86,7 @@ Bricks classifies sites matching the following URL patterns as local, staging, o
 - Nexcess: `.nxcli.net` & `.nxcli.io`
 - Pantheon: `.pantheonsite.io`
 - Plesk: `.plesk.page`
+- Pressable: `.mystagingwebsite.com`
 - Raidboxes: `.myrdbx.io`
 - Rocket.net: `.onrocket.site` & `.wpdns.site`
 - Runcloud: `.temp-site.link`
@@ -110,4 +112,13 @@ Bricks classifies sites matching the following URL patterns as local, staging, o
 
 **With a Bricks Starter license (1 active site limit), you can build your site locally with Bricks & use your Starter license on your live site simultaneously.**
 
-You can deactivate the license key from your site from your WP dashboard under `Bricks > License`, and activate it on another site or remove the site from your Bricks account under the "Sites" tab. We monitor any potential misusage (attempts to avoid purchasing a sufficient plan) and reserve the right to limit further license activations.
+To use your license on another site, deactivate it in your WordPress dashboard under **Bricks > License**, then activate it on the new site.
+
+On [Activated sites](https://my.bricksbuilder.io/#/sites), both **Manage > Remove** and **Manage > Block** free up the slot used by an active live site.
+
+- **Remove** takes the site off the list. If the key is still entered on the site, it can reappear at its next license check.
+- **Block** prevents the domain from activating again with that license. Removing a blocked site from the list leaves the block in place.
+
+To restore access, choose **Manage > Unblock**. If you’ve reached your live site limit, free up a slot before unblocking a live site. See [Restrict License Key Usage](/builder/license/restrict-license-key-usage/).
+
+We monitor any potential misusage (attempts to avoid purchasing a sufficient plan) and reserve the right to limit further license activations.

@@ -3360,6 +3360,18 @@
     "local_path": ""
   },
   {
+    "doc_id": "new:developer/guides/media-folder-providers",
+    "origin": "academy",
+    "title": "Media Folder Providers",
+    "normalized_title": "media folder providers",
+    "source_url": "https://academy.bricksbuilder.io/developer/guides/media-folder-providers/",
+    "source_slug": "media-folder-providers",
+    "fallback_slug": "media-folder-providers",
+    "canonical_slug": "media-folder-providers",
+    "section_or_category": "developer/guides",
+    "local_path": ""
+  },
+  {
     "doc_id": "new:developer/hooks",
     "origin": "academy",
     "title": "Hooks",
@@ -4364,6 +4376,18 @@
     "source_slug": "bricks-dynamic_data-render_content",
     "fallback_slug": "bricks-dynamic_data-render_content",
     "canonical_slug": "bricks-dynamic-data-render-content",
+    "section_or_category": "developer/hooks",
+    "local_path": ""
+  },
+  {
+    "doc_id": "new:developer/hooks/filters/bricks-dynamic_data-render_tag-tag",
+    "origin": "academy",
+    "title": "Filter: bricks/dynamic_data/render_tag/{tag}",
+    "normalized_title": "filter bricks/dynamic data/render tag/ tag",
+    "source_url": "https://academy.bricksbuilder.io/developer/hooks/filters/bricks-dynamic_data-render_tag-tag/",
+    "source_slug": "bricks-dynamic_data-render_tag-tag",
+    "fallback_slug": "bricks-dynamic_data-render_tag-tag",
+    "canonical_slug": "bricks-dynamic-data-render-tag-tag",
     "section_or_category": "developer/hooks",
     "local_path": ""
   },
@@ -8366,8 +8390,8 @@
   {
     "doc_id": "new:developer/schema/elements/slider-nested",
     "origin": "academy",
-    "title": "Slidercarousel Elementbricks (Nestable) Schema",
-    "normalized_title": "slidercarousel elementbricks nestable schema",
+    "title": "Slider (Nestable) Schema",
+    "normalized_title": "slider nestable schema",
     "source_url": "https://academy.bricksbuilder.io/developer/schema/elements/slider-nested/",
     "source_slug": "slider-nested",
     "fallback_slug": "slider-nested",

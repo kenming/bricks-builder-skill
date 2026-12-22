@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/elements.md"
 pageType: "hub"
 section: "builder"
 category: "elements"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 These are the elements that Bricks comes with:
 

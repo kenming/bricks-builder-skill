@@ -6,13 +6,13 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/features/ai-abilities-and
 pageType: "article"
 section: "builder"
 category: "features"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 https://www.youtube.com/watch?v=DcmoqqXWGcs
 
-Bricks 2.4 introduces experimental AI abilities for Bricks. Abilities are actions registered with the WordPress Abilities API that an AI agent can run through an MCP-compatible client. Developers can also inspect and run the same registered abilities from WP-CLI when the `wp ability` command is available.
+Bricks 2.4 introduced AI abilities for Bricks. They are no longer marked experimental in Bricks 2.5. Abilities are actions registered with the WordPress Abilities API that an AI agent can run through an MCP-compatible client. Developers can also inspect and run the same registered abilities from WP-CLI when the `wp ability` command is available.
 
 With abilities enabled, a connected agent can read and update parts of a Bricks site: design system, templates, elements, [dynamic data](/builder/dynamic-content/dynamic-data/), media, WooCommerce templates, and [revisions](/builder/interface/revisions/).
 
@@ -20,8 +20,8 @@ Bricks skills are optional companion instructions for AI clients that support sk
 
 Use `Bricks > AI` to set up the MCP connection, choose which abilities are available on the site, create credentials, and install optional Bricks skills.
 
-::::caution[Experimental feature]
-AI abilities can write to your site. Test on a local or staging site first. Keep this feature off on production sites while it is experimental.
+::::caution[Site changes]
+AI abilities can write to your site. Test your agent workflow on a local or staging site first, and grant only the permissions it needs.
 ::::
 
 ## Where to find it
@@ -36,7 +36,7 @@ The AI screen is split into three tabs:
 | `Abilities`     | Lets you choose which Bricks MCP abilities are available on this site.                                                                              |
 | `Skills`        | Helps you install and verify the optional Bricks skills package in your AI client.                                                                  |
 
-![](imgs/bricks-ai-admin-screen-104061517e.png)
+![The Bricks AI Configuration screen with abilities enabled and the WordPress MCP Adapter connected.](imgs/ai-configuration-7f7a35f117.webp)
 
 ## How the connection works
 
@@ -387,6 +387,12 @@ Code elements retain their existing **Execute code** permission, global executio
 When an agent imports HTML or CSS, Bricks checks the imported structure and its permissions. Content the connected user is not allowed to create is omitted automatically. A one-call import can apply the retained content and returns a prominent partial result with the omitted elements and the reason for each omission. An explicit preview is also available before applying an import.
 
 Bricks rejects an import when the retained tree is empty or invalid. It also rejects a nonempty replacement when any source content was omitted or invalid, because it could remove existing content incompletely. Review the reported omissions, adjust the source or permissions, and run the import again.
+
+## Image optimization
+
+In Bricks 2.5, pass an `optimization` object to `bricks/upload-media` to set the output format, quality, or maximum dimensions for an image upload. For example, `{"format":"image/webp","quality":82,"maxWidth":1920}` requests WebP output up to 1920 pixels wide. Omit `format` to keep the source format.
+
+For an existing image, call `bricks/optimize-media` with its `attachmentId` and the desired `optimization` settings. The default mode creates a separate copy. Use `mode: "replace"` to update every use of the original while keeping its format, ID, and URL. To optimize several attachments, call the ability once per image. The response includes `bytesSaved` for each one. See [Optimize an existing image](/builder/features/media-browser/#optimize-an-existing-image) for the corresponding Builder workflow.
 
 ## Settings Abilities and Remote Libraries
 

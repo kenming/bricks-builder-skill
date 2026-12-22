@@ -6,13 +6,13 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/guides/child-theme.md"
 pageType: "article"
 section: "developer"
 category: "guides"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 :::note
 Please do not edit any of the Bricks theme core files directly, as updating the theme will cause all your changes to be lost.
 :::
 
-Instead, use the Bricks child theme to make modifications and overwrite files. You can download the Bricks child theme directly from your [Bricks account](https://my.bricksbuilder.io/).
+Instead, use the Bricks child theme to make modifications and overwrite files. In your Bricks account, open [Downloads](https://my.bricksbuilder.io/#/downloads) and look under **Additional downloads** for the Bricks child theme.
 
 Upload this child theme ZIP file (bricks-child.zip) like any other WordPress theme. Go to **Appearance → Themes** and activate **Bricks Child Theme**. You can add your own styles to **style.css**.
 

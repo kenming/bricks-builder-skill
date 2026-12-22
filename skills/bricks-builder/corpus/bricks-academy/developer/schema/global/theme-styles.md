@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/schema/global/theme-sty
 pageType: "article"
 section: "developer"
 category: "schema"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 import SchemaJson from '../../../../../components/SchemaJson.astro'
 
@@ -46,8 +46,8 @@ Theme style controls for the "accordion" section. Default CSS selector: .brxe-ac
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `accordionIcon` | icon | Icon | — |
-| `accordionIconExpanded` | icon | Icon expanded | — |
+| `accordionIcon` | icon | Icon | `—` on `:where(.accordion-title > svg.icon:not(.expanded))` |
+| `accordionIconExpanded` | icon | Icon expanded | `—` on `:where(.accordion-title > svg.icon.expanded)` |
 | `titleTypography` | typography | Title typography | `font` on `.accordion-title .title` |
 | `subtitleTypography` | typography | Subtitle typography | `font` on `.accordion-subtitle` |
 | `contentTypography` | typography | Content typography | `font` on `.accordion-content-wrapper` |
@@ -265,7 +265,7 @@ Theme style controls for the "colors" section. Default CSS selector: :where(:roo
 | `colorLight` | color | Light color | `color` on `.bricks-color-light`, `background-color` on `.bricks-background-light` |
 | `colorDark` | color | Dark color | `color` on `.bricks-color-dark`, `background-color` on `.bricks-background-dark` |
 | `colorMuted` | color | Muted color | `color` on `.bricks-color-muted`, `background-color` on `.bricks-background-muted` |
-| `colorBorder` | color | Border color | `border-color` on `*` |
+| `colorBorder` | color | Border color | `border-color` on `*:where(:not(.select2-selection--single .select2-selection__arrow > b))` |
 | `colorInfo` | color | Info color | `color` on `.bricks-color-info`, `background-color` on `.bricks-background-info` |
 | `colorSuccess` | color | Success color | `color` on `.bricks-color-success`, `background-color` on `.bricks-background-success` |
 | `colorWarning` | color | Warning color | `color` on `.bricks-color-warning`, `background-color` on `.bricks-background-warning` |

@@ -761,8 +761,8 @@
     "section": "builder",
     "subsection": "builder/elements",
     "doc_kind": "element",
-    "asset_count": 4,
-    "external_embed_count": 2,
+    "asset_count": 1,
+    "external_embed_count": 1,
     "status": "ok",
     "note": "external embeds preserved as links"
   },
@@ -2009,7 +2009,7 @@
     "section": "builder",
     "subsection": "builder/features",
     "doc_kind": "guide",
-    "asset_count": 45,
+    "asset_count": 46,
     "external_embed_count": 3,
     "status": "ok",
     "note": "external embeds preserved as links"
@@ -2178,7 +2178,7 @@
     "section": "builder",
     "subsection": "builder/features",
     "doc_kind": "guide",
-    "asset_count": 9,
+    "asset_count": 12,
     "external_embed_count": 0,
     "status": "ok",
     "note": ""
@@ -3640,6 +3640,19 @@
     "note": ""
   },
   {
+    "doc_id": "new:developer/guides/media-folder-providers",
+    "title": "Media Folder Providers",
+    "source_url": "https://academy.bricksbuilder.io/developer/guides/media-folder-providers/",
+    "local_path": "corpus/bricks-academy/developer/guides/media-folder-providers.md",
+    "section": "developer",
+    "subsection": "developer/guides",
+    "doc_kind": "guide",
+    "asset_count": 0,
+    "external_embed_count": 0,
+    "status": "ok",
+    "note": ""
+  },
+  {
     "doc_id": "new:developer/hooks",
     "title": "Hooks",
     "source_url": "https://academy.bricksbuilder.io/developer/hooks/",
@@ -4723,6 +4736,19 @@
     "title": "Filter: bricks/dynamic_data/render_content",
     "source_url": "https://academy.bricksbuilder.io/developer/hooks/filters/bricks-dynamic_data-render_content/",
     "local_path": "corpus/bricks-academy/developer/hooks/filters/bricks-dynamic_data-render_content.md",
+    "section": "developer",
+    "subsection": "developer/hooks",
+    "doc_kind": "hook",
+    "asset_count": 0,
+    "external_embed_count": 0,
+    "status": "ok",
+    "note": ""
+  },
+  {
+    "doc_id": "new:developer/hooks/filters/bricks-dynamic_data-render_tag-tag",
+    "title": "Filter: bricks/dynamic_data/render_tag/{tag}",
+    "source_url": "https://academy.bricksbuilder.io/developer/hooks/filters/bricks-dynamic_data-render_tag-tag/",
+    "local_path": "corpus/bricks-academy/developer/hooks/filters/bricks-dynamic_data-render_tag-tag.md",
     "section": "developer",
     "subsection": "developer/hooks",
     "doc_kind": "hook",
@@ -9062,7 +9088,7 @@
   },
   {
     "doc_id": "new:developer/schema/elements/slider-nested",
-    "title": "Slidercarousel Elementbricks (Nestable) Schema",
+    "title": "Slider (Nestable) Schema",
     "source_url": "https://academy.bricksbuilder.io/developer/schema/elements/slider-nested/",
     "local_path": "corpus/bricks-academy/developer/schema/elements/slider-nested.md",
     "section": "developer",
@@ -10693,7 +10719,7 @@
     "section": "integrations",
     "subsection": "integrations/gutenberg",
     "doc_kind": "integration",
-    "asset_count": 0,
+    "asset_count": 1,
     "external_embed_count": 1,
     "status": "ok",
     "note": "external embeds preserved as links"

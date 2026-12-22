@@ -6,9 +6,9 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/elements/create-your-ow
 pageType: "article"
 section: "developer"
 category: "elements"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
-The Bricks [child theme](/developer/guides/child-theme/), which you can download from your [Bricks account](https://my.bricksbuilder.io/) includes a simple custom element for demonstration purposes. The article below explains in more detail how to create your own elements programmatically.
+The Bricks [child theme](/developer/guides/child-theme/) includes a sample custom element. To get the child theme, open [Downloads](https://my.bricksbuilder.io/#/downloads) in your Bricks account and look under **Additional downloads**. The article below explains in more detail how to create your own elements programmatically.
 
 Creating your own elements with Bricks follows a pattern similar to how you create WordPress widgets. You start by extending the `Bricks\Element` class and populate the required properties and methods for your element.
 

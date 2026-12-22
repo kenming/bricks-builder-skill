@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/getting-started/global-classes.md
 pageType: "article"
 section: "getting-started"
 category: "global-classes"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 https://youtu.be/M7i2efLTgD0
 

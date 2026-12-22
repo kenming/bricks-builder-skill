@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/privacy.md"
 pageType: "article"
 section: "privacy"
 category: ""
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Bricks Academy is the public documentation site for Bricks. This page explains how Academy handles analytics, embedded videos, feedback, and local browser storage.
 

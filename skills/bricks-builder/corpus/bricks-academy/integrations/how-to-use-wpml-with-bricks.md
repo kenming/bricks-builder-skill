@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/integrations/how-to-use-wpml-with
 pageType: "article"
 section: "integrations"
 category: "how-to-use-wpml-with-bricks"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 WPML is a WordPress plugin known for its role in facilitating the creation of multilingual websites.
 

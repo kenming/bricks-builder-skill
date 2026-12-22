@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/dynamic-content/query-loo
 pageType: "article"
 section: "builder"
 category: "dynamic-content"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 https://www.youtube.com/watch?v=GQicN9DWEVg
 
@@ -190,6 +190,8 @@ If you set the TTL to 10 minutes, the query result remains the same for the next
 **Is main query (Archive, Search)**: When creating an archive or search template, choose one of the loops as the main query. This will prevent a 404 error from occurring when visitors navigate to different pages. Turn on to designate the main query. Remember to set the correct query on your pagination element as well.
 
 However, do not turn on this option for multiple queries on the same page, as only the first one will be set as the archive main query. `(@since 1.8)`
+
+### Custom post type archive example {#custom-post-type-archive}
 
 Watch this example to build a custom post type archive with a main query loop and pagination:
 

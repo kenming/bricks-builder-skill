@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/hooks/filters/filter-br
 pageType: "article"
 section: "developer"
 category: "hooks"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 This filter is distinct from other authentication-related filters in that it provides a broad scope for customizing redirections during authentication processes. Unlike specific filters for [login](/developer/hooks/filters/filter-bricks-auth-custom_login_redirect/), [registration](/developer/hooks/filters/filter-bricks-auth-custom_registration_redirect/), [lost password](/developer/hooks/filters/filter-bricks-auth-custom_lost_password_redirect/), or [reset password pages](/developer/hooks/filters/filter-bricks-auth-custom_reset_password_redirect/), this filter applies to any authentication-related URL.
 

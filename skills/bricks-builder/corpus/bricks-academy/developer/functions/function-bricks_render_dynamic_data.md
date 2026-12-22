@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/functions/function-bric
 pageType: "article"
 section: "developer"
 category: "functions"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 This helper function will render the dynamic data tags inside of a content string (@since 1.5.5).
 

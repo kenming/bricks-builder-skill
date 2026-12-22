@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/setup/known-issues.md"
 pageType: "article"
 section: "builder"
 category: "setup"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 ## When I open the builder I don't see the elements on the canvas {#empty-canvas}
 

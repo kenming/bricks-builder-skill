@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/integrations/woocommerce/advanced
 pageType: "article"
 section: "integrations"
 category: "woocommerce"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Starting in Bricks 2.4, the WooCommerce integration includes an advanced modular workflow for the store areas that usually require the most setup: Cart, Checkout, and My Account.
 
@@ -53,6 +53,8 @@ Use the advanced modular workflow when you want a more guided setup and a single
 The classic template workflow remains supported. You can keep using the existing Cart, Empty Cart, Checkout, Thank You, Pay, Order Receipt, and Account template types.
 
 For guided setup checks and presets, use the [Woo Setup Wizard](/integrations/woocommerce/woo-setup-wizard/). The wizard can set up classic WooCommerce layouts without advanced modular elements enabled. V2 setup types are disabled until advanced modular elements are enabled.
+
+If WooCommerce reports a missing shortcode or block for a v2 page, see [how to check the page in the Woo Setup Wizard](/integrations/woocommerce/woo-setup-wizard/#missing-shortcode-or-block-warning).
 
 ## Predefined structures
 

@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/elements/single/post-cont
 pageType: "article"
 section: "builder"
 category: "elements"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The **Post Content** element is a placeholder in the builder that tells Bricks to fetch the post content into the layout you're building.
 
@@ -28,6 +28,8 @@ Inside the builder, go to the Elements panel and look for the **Post Content** e
 If the element is inserted when editing a post or page, it will automatically show the WordPress editor content on the canvas unless there is no Page/Post content. That content is also shown on the front end.
 
 This is useful when creating a **Single Post template** in which you want to show the WordPress content (e.g. a single blog post).
+
+For Gutenberg posts containing [Bricks component blocks](/integrations/gutenberg/components-as-blocks/#frontend-styling), use the **WordPress** data source. This renders the blocks inside the template, including their required element styles when external CSS files are enabled.
 
 ## Lightbox for Gutenberg images
 

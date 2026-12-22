@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/interface/save-publish.md
 pageType: "article"
 section: "builder"
 category: "interface"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Bricks, by default, automatically creates an autosave every 60 seconds when the current builder area has unsaved element changes.
 
@@ -39,6 +39,12 @@ Since Bricks 2.5, conflict-safe saving is always active for shared data such as 
 If two people edit different shared items, Bricks merges those changes when they save. For example, one person can update a button class while another updates a card component. Saving from an older Builder session does not replace the other person's unrelated update.
 
 If both sessions change the same shared item, Bricks pauses the save and asks which version to keep. This can also happen when you have the Builder open in two tabs. Resolve the conflicts before treating the page or shared-data changes as saved.
+
+### Force Save
+
+The **Force save all data** command (default: `CMD/CTRL + Shift + S`) includes every shared resource you have permission to save. It does not bypass conflict checks. If a saved item changed after you opened the Builder and differs from your copy, Bricks can ask you to choose a version even when you did not edit that item locally.
+
+Use the normal Save command for your current changes. If you use Force Save, review its conflicts before replacing a newer saved version. Inside a draft or site version, Force Save still saves to that context; it does not publish the pending changes. Both shortcuts can be changed under [Keyboard shortcuts](/builder/interface/keyboard-shortcuts/).
 
 ### Resolving a conflict
 

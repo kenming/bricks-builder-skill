@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/integrations/map-leaflet.md"
 pageType: "article"
 section: "integrations"
 category: "map-leaflet"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The **Map (Leaflet)** element, available since Bricks 2.1, displays maps powered by [Leaflet.js](https://leafletjs.com/). Choose tile providers, add markers, and configure the map inside Bricks without a Google Maps API key.
 

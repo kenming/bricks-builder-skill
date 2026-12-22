@@ -58,11 +58,11 @@ The two packages can coexist and be maintained independently. This skill does no
 
 ## Current Academy snapshot
 
-- `849` synchronized documentation pages
-- `758` downloaded local images
-- `79` external embeds preserved as links
+- `851` synchronized documentation pages
+- `760` downloaded local images
+- `78` external embeds preserved as links
 
-These numbers change as the official documentation evolves. This snapshot includes Bricks 2.5 documentation; the maintenance source audit uses Bricks 2.4.6. Check the active version before using newer features.
+These numbers change as the official documentation evolves. This snapshot includes Bricks 2.5.1 documentation; version-sensitive maintenance guidance was reviewed against Bricks 2.5.1. Check the active version before using newer features.
 
 ## Versioning and compatibility
 

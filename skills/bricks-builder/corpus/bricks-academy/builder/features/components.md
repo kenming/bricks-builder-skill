@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/features/components.md"
 pageType: "article"
 section: "builder"
 category: "features"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Components let you create reusable elements. Each instance can be customized through properties.
 
@@ -170,7 +170,7 @@ The main component header contains the following actions:
 - **Description** (info icon): Show or hide the component description.
 - **Category** (folder icon): Show or hide the component category.
 - **Block editor** (WordPress icon): Show or hide block editor settings when the component is enabled as a block.
-- **Variants** (drop icon): Open the Variants panel.
+- **Variants**: Open the variants panel.
 - **Properties** (box icon): Open the component properties panel.
 - **Instance** (arrow icon): Exit component edit mode and return to the instance you were editing before, or to the Components library. Pressing the Escape key also exits the main component.
 
@@ -507,62 +507,69 @@ There is also a `Query loop` property type, which allows each component instance
 
 https://youtu.be/BIjKNV_4W_Q
 
-Variants give one component more than one look. All variants share the same content, structure, and properties. Only the styles differ. Each instance then picks the variant it uses, so a page that needs a different look does not need a second component.
+Variants give one component more than one look. They share the same structure, content, and properties, while each instance chooses its own style variant. Use them for primary and secondary buttons, light and dark cards, or compact and expanded layouts.
 
-Examples:
-
-- Primary and secondary button styles.
-- Card layouts with different spacing.
-- Light and dark versions of the same component.
-- A standard and a more prominent page hero.
-
-Variant styles are saved on the component definition. The selected variant is saved on the instance.
-
-### Add a Variant {#add-variant}
+### Add a variant {#add-variant}
 
 1. Edit the main component.
-2. In the control panel header, click **Variants** (drop icon). The tooltip shows how many variants the component has.
+2. In the control panel header, click **Variants**. The tooltip shows how many variants the component has.
 3. The first row is the base look. Naming it is optional. Without a name, it shows as **Base**.
-4. Click **Add Variant**. Bricks adds a variant named `Variant 1` (the next one is `Variant 2`, and so on) and makes it the active variant. Rename it in place, for example to `Prominent`.
+4. Click **Add Variant**. Bricks adds the next numbered variant (`Variant 1`, `Variant 2`, and so on) and selects it for editing. Rename it, for example to `Featured`.
 5. Close the Variants panel.
 
 <div className="screenshot screenshot--control-panel">
 
-![Variants panel of the Page hero component in edit mode, with the Base row, a variant named Prominent, and the Add Variant button.](imgs/bricks-component-variants-panel-242350bc34.webp)
+![Variants panel of the Page hero component, with the Base row, a variant named Prominent, and the Add Variant button.](imgs/bricks-component-variants-panel-242350bc34.webp)
 
 </div>
 
 With more than one variant, drag a variant by its handle to change the order.
 
-### Style a Variant {#style-variant}
+### Style a variant {#style-variant}
 
-When you close the Variants panel, a **Variant** select appears at the top of the control panel. It shows which variant you are styling. It is hidden while the Variants panel is open.
+When you close the Variants panel, a **Variant** select appears at the top of the control panel. It shows which variant you are styling.
 
-With a variant selected, select any element of the component and change its style settings, such as background, spacing, or typography. Bricks saves these settings for the selected variant only, including settings on other breakpoints.
+Select an element within the component and change its style settings, such as background, spacing, or typography. Bricks saves those changes for the selected variant, including breakpoint and pseudo-class settings. To edit the base look again, set **Variant** to **Base**.
 
-Content, structure, and properties stay shared. If you edit a text or add an element while a variant is selected, the change applies to every variant.
+Content, structure, and property definitions stay shared. Editing text or adding an element while a variant is selected changes every variant.
 
-To edit the base look again, set the Variant select back to **Base**.
+### How variants inherit from the base {#variant-inheritance}
 
-### How Variants Inherit From the Base {#variant-inheritance}
+A variant stores only the style settings you change while it is selected. Everything else comes from the base.
 
-A variant stores only the settings you change while it is selected. Everything else comes from the base.
+Changing the base title color updates variants that do not set their own title color. A variant with its own title color keeps that override.
 
-When you later change the base, the change reaches every variant that does not set the same setting itself. For example, if you center the content in the base, both looks are centered, because the variant does not set the alignment. If you change the title color in the base, a variant that sets its own title color keeps it.
+### Style a global class within a variant {#variant-classes}
 
-### Choose a Variant on an Instance {#instance-variant}
+Variant styling works with [global classes](/builder/styling/global-css-classes/) as well as element IDs:
 
-Select an instance on a page. If its component has variants, a **Variant** select appears above the properties. Leave it on **Base** or pick a variant. The choice applies to this instance only. Other instances of the same component keep their own variant.
+1. Edit the main component and select a variant other than **Base**.
+2. Select the root element or a child element, then activate its global class in the selector field.
+3. Change the class's style controls and save.
 
-When a component is enabled as a block, the component block in the block editor has the same **Variant** select.
+These class overrides apply to matching elements inside the selected variant. The class keeps its base styles on base instances and on elements outside that variant. Bricks uses the existing class; it does not create another class for the variant.
 
-![Page hero instance selected in the Builder, with the Variant select above Properties set to Prominent and the dark Prominent look on the canvas.](imgs/bricks-component-instance-variant-select-b1b285c22d.webp)
+In the example below, the **Website retainers** instance uses the **Featured** variant of the Service card component. **Design systems** uses Base. The standalone **Design support** card uses the same global class and keeps its base styling.
 
-### Delete a Variant {#delete-variant}
+![Three Atelier North service cards. The Website retainers component instance uses the green Featured variant, while the Base instance and standalone card retain their light background.](imgs/academy25-variants-frontend-0b5d714154.webp)
 
-Open the Variants panel and click the trash icon next to the variant. After you confirm, Bricks removes all styles of that variant, and instances that used it switch back to the base.
+Class overrides are shared by every instance using the same class and variant. Duplicating a component keeps its variants, so the duplicate also shares these overrides when it uses the same class. Use a separate class when the duplicate needs independent class styles.
 
-### Variants, Properties, or Global Classes {#variants-or-properties}
+This differs from a [Global classes property](#global-classes), which lets each instance choose which classes to assign. A variant changes the styling of a class already assigned to the component.
+
+### Choose a variant on an instance {#instance-variant}
+
+Select an instance on a page. If its component has variants, a **Variant** select appears above the properties. Leave it on **Base** or choose another variant. Other instances keep their own selection.
+
+When the component is enabled as a block, the block editor offers the same **Variant** select.
+
+![Page hero instance selected in the Builder, with the Variant select above Properties set to Prominent and its dark appearance on the canvas.](imgs/bricks-component-instance-variant-select-b1b285c22d.webp)
+
+### Delete a variant {#delete-variant}
+
+Open the Variants panel, click the trash icon next to the variant, and confirm. To stop using a variant on one instance without deleting it, select **Base** on that instance instead.
+
+### Variants, properties, or global classes {#variants-or-properties}
 
 - Use a variant when instances need a different look of the whole component, with several style changes that belong together.
 - Use a property when each instance needs its own value, such as a text, an image, a link, a query, or a toggle. See [Properties](#properties).
@@ -655,7 +662,7 @@ New elements start with the default element styles. Set shared typography, such 
 - A slot adds no wrapper element. Bricks renders only the instance's elements in its place.
 - An empty slot outputs nothing. A slot has no default content.
 - If you delete a slot from the main component, the elements that instances added to it are no longer rendered.
-- Component blocks in the block editor do not support slots. See [Components as Blocks](/integrations/gutenberg/components-as-blocks/).
+- Since Bricks 2.5, component blocks in the block editor support slots. Editors fill them with WordPress blocks. See [Fill component slots](/integrations/gutenberg/components-as-blocks/#slots).
 
 ## Components as Blocks
 
@@ -665,10 +672,12 @@ To use a component as a block:
 
 1. Enable the Gutenberg integration in Bricks settings.
 2. Enable the component for the block editor.
-3. Configure the component block title, category, icon, and preview image.
+3. Give the component a descriptive name, then configure its block category, icon, and preview image.
 4. Insert the component from the WordPress block editor.
 
 Block editor controls are generated from component properties that are connected to controls inside the component, including direct and nested property connections.
+
+Since Bricks 2.5, editors can also edit text, rich text, and image properties directly on the block preview ([canvas editing](/integrations/gutenberg/components-as-blocks/#canvas-editing)) and add WordPress blocks to component slots ([slots](/integrations/gutenberg/components-as-blocks/#slots)).
 
 For the full setup, see [Components as Blocks](/integrations/gutenberg/components-as-blocks/).
 
@@ -691,7 +700,7 @@ These details explain how Bricks stores and renders component instances:
 - A page instance references its component through the component ID.
 - Instance-specific property values are stored on the instance by property ID.
 - Component properties are definitions. A property exposes an instance value when it is connected to compatible controls or used through a supported dynamic data reference inside the component.
-- Variant selections live on the instance. Variant-specific settings live on the component definition.
+- Variant selections live on the instance. Element style overrides live on the component definition; global-class style overrides live on the class and are shared by matching class and variant.
 - Slot children live on the instance, not in the main component definition.
 - A missing component reference should be treated as invalid. Bricks skips instances whose component definition no longer exists.
 

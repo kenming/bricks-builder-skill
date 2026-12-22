@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/features.md"
 pageType: "hub"
 section: "builder"
 category: "features"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Bricks features extend the core page-building workflow with reusable systems, interaction tooling, template workflows, and advanced frontend and content capabilities.
 

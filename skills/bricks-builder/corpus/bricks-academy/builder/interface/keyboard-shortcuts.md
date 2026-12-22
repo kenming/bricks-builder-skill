@@ -6,9 +6,9 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/interface/keyboard-shortc
 pageType: "article"
 section: "builder"
 category: "interface"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
-Keyboard shortcuts let you save, open panels, edit elements, and move through the builder without reaching for the toolbar. In Bricks 2.5, you can change, remove, restore, import, and export those shortcuts.
+Keyboard shortcuts let you save, open panels, edit elements, and move through the builder without reaching for the toolbar. In Bricks 2.5, you can change, disable, restore, import, and export those shortcuts.
 
 `CMD` means Command on macOS. Use `CTRL` on Windows and Linux. The shortcuts below show the Bricks defaults; your personal settings or an assigned [Builder Interface profile](/builder/interface/builder-interface-customiser-profiles/) can change them.
 
@@ -22,9 +22,11 @@ Open **Manage** in the builder toolbar, then click **Keyboard shortcuts**. It is
 
 </div>
 
-The manager lists commands by category. Search for an action or shortcut, or select a category such as **Workspace**, **Editing**, or **Elements**. Each row shows the action, its context, the source of its shortcut, and the current key combination.
+The manager lists commands by category. Search for an action or shortcut, or select a category such as **Workspace**, **Editing**, or **Elements**. To find a command by pressing its keys, click the keyboard icon beside Search, then press the combination. Press `ESC` to clear the recorded search.
 
-![The Keyboard shortcuts manager with category filters, current bindings, and Remove and Reset controls.](imgs/keyboard-shortcuts-manager-a57fd6e5c8.webp)
+Each row shows the action, its context, the source of its shortcut, and the current key combination. The notice above the list tells you whether you are editing personal shortcuts or a Builder Interface draft.
+
+![The Keyboard shortcuts manager with personal shortcut settings, category filters, and Disable and Reset controls.](imgs/shortcuts-manager-d9c53010f9.webp)
 
 Changing your personal shortcuts requires the **Customize builder interface** permission. See [Builder access](/builder/interface/builder-access/) for role and user permissions.
 
@@ -39,23 +41,23 @@ For example, to change the Preview shortcut:
 
 The new shortcut is saved for your WordPress user account on this site. Reload the builder and press the new combination to toggle Preview.
 
-![Preview remapped to Command, Option, and U.](imgs/keyboard-shortcuts-remap-537d893492.webp)
+![Preview remapped to Command, Option, and U.](imgs/shortcuts-remap-4e04035af1.webp)
 
 Press `ESC` to stop recording a combination. `TAB` also leaves recording and moves focus to the next control. **Cancel** closes the manager without saving your changes.
 
-### Remove or restore a shortcut
+### Disable or restore a shortcut
 
-- Click the **Remove** (trash) icon to disable that command's shortcut. The action remains available through its normal builder controls.
+- Click the **Disable** (power) icon to disable that command's shortcut. The action remains available through its normal builder controls.
 - Click the **Reset** icon beside a command to remove your override and inherit its default again.
 - Click **Reset** in the footer to clear all your shortcut overrides.
 
-Click **Save** to keep removals or resets. Resetting shortcuts does not reset your toolbar or panel layout. If restoring a default would create a conflict, change the other conflicting shortcut first.
+Click **Save** to keep disabled shortcuts or resets. Resetting shortcuts does not reset your toolbar or panel layout. If restoring a default would create a conflict, change the other conflicting shortcut first.
 
 ### Conflicts and reserved keys
 
 Bricks rejects combinations that would trigger conflicting commands. The message names the conflicting command, and the existing shortcut stays unchanged. Choose a different combination or change the other command first.
 
-![A conflict message explains that the attempted Save shortcut is already used by Command palette.](imgs/keyboard-shortcuts-conflict-3686505a2f.webp)
+![A conflict message explains that the attempted Save shortcut is already used by Command palette.](imgs/shortcuts-conflict-46c5b0482d.webp)
 
 Some combinations are reserved for browser, operating-system, or accessibility behavior. For example, you cannot assign a global command to `CMD / CTRL + L`, which focuses the browser address bar, or to an unmodified letter. `ESC` and `TAB` keep their built-in behavior.
 
@@ -92,7 +94,7 @@ These combinations are customizable in Bricks 2.5. Actions still require the rel
 | Shortcut | Action |
 | --- | --- |
 | `CMD / CTRL + S` | Save changes |
-| `CMD / CTRL + SHIFT + S` | Force save all data |
+| `CMD / CTRL + SHIFT + S` | [Force save](/builder/interface/save-publish/#save-conflicts) page and shared data (conflicts still require a choice) |
 | `CMD / CTRL + K` | Open Command palette |
 | `CMD / CTRL + .` | Toggle Style Manager |
 | `CMD / CTRL + SHIFT + .` | Toggle Builder Browser |
@@ -113,6 +115,7 @@ These combinations are customizable in Bricks 2.5. Actions still require the rel
 | `CMD / CTRL + SHIFT + D` | Duplicate selected elements |
 | `CMD / CTRL + Delete` | Delete selected elements and their children |
 | `CMD / CTRL + ENTER` | Toggle classes for the selected element |
+| `CMD / CTRL + SHIFT + G` | Open [Generate classes](/builder/styling/generate-classes/) for the selected element |
 | `CMD / CTRL + SHIFT + P` | Wrap the selection in the configured wrapper element |
 | `CMD / CTRL + SHIFT + ARROW LEFT` | Select the parent element |
 | `CMD / CTRL + SHIFT + ARROW RIGHT` | Select the first child element |

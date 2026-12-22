@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/integrations/how-to-set-up-your-g
 pageType: "article"
 section: "integrations"
 category: "how-to-set-up-your-google-maps-api-key"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Save a Google Maps API key in Bricks to use JavaScript maps and address search. This article covers the required services and restrictions for your website.
 

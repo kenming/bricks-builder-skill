@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/styling/theme-styles.md"
 pageType: "article"
 section: "builder"
 category: "styling"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Theme Styles are site-level style defaults in Bricks. Use them to define the baseline look for pages, templates, and elements: typography, links, colors, contextual spacing, buttons, forms, images, layout elements, popups, and other element defaults.
 
@@ -173,6 +173,14 @@ The **Stylesheet** group lets you add custom CSS as part of a Theme Style.
 This CSS is output with that Theme Style. It is not breakpoint-aware in the same way as generated control CSS, so use normal CSS and media queries when needed.
 
 Use the Stylesheet group for CSS that belongs to the same Theme Style context. Use global custom CSS for site-wide code that should not depend on Theme Style conditions.
+
+## Links and Buttons in WordPress content {#links-and-buttons}
+
+The **Links** group styles ordinary text links in supported content elements. Its default selector excludes Bricks Buttons inside WordPress-sourced Post Content, including Buttons rendered as component blocks or shortcodes. Those Buttons keep their Button and component styles.
+
+Use **Elements > Button** or the Button's own style controls and global classes to style Buttons. If a site deliberately needs Link styles on Buttons, add an explicit selector under **Links > Link: CSS selectors**, or use the [`bricks/link_css_selectors` filter](/developer/hooks/filters/filter-bricks-link_css_selectors/).
+
+When upgrading a site that previously relied on Link typography for these Buttons, review their appearance. If the site uses [external CSS files](/builder/setup/settings/#css-loading-method), regenerate Bricks CSS files after updating.
 
 ## Typography notes
 

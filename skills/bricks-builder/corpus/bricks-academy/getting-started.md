@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/getting-started.md"
 pageType: "hub"
 section: "getting-started"
 category: ""
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 https://youtu.be/USxUMA1J9No
 

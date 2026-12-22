@@ -1,7 +1,7 @@
 # AI Abilities
 
 Bricks 2.4 introduced experimental abilities through the WordPress Abilities
-API. When the user's authorized site exposes them through MCP or WP-CLI, prefer
+API; Bricks 2.5 removed their experimental status. When the user's authorized site exposes them through MCP or WP-CLI, prefer
 these permission-aware operations over direct post-meta or option mutation.
 
 ## Choose the workflow
@@ -10,6 +10,7 @@ these permission-aware operations over direct post-meta or option mutation.
 - Official Bricks Skills are optional client-side workflow guidance, not additional runtime abilities or permissions. If the agent can load a relevant, version-compatible official skill, use it for the specialized workflow; otherwise follow this reference.
 - Use the authorized MCP connection or WP-CLI Abilities API when available. Discover capabilities independently of whether official skills are installed. The dispatcher is an alternative exposure path, not a way to bypass restrictions.
 - Check the active version and runtime schema before using newer workflows. For example, Bricks 2.5 draft and site-version documentation does not establish their availability on a 2.4 installation. Do not silently substitute a live write for an unavailable draft workflow.
+- Drafts and site versions remain experimental and opt-in in 2.5. Confirm the active version, target draft, and permission before writing. Bricks drafts are distinct from WordPress draft posts. Reusable data proven not to affect live content can enter the shared library immediately, even during a draft mutation; inspect the response and shared-live changes. Preview and separately authorize publishing rather than treating a draft as complete isolation.
 - Consult the bundled Academy guide on AI Abilities and Skills for setup and version-specific details; use the runtime as authority for actual availability.
 
 ## Start and discover
@@ -41,7 +42,7 @@ outputs.
   frontend. Use returned revision IDs for rollback when supported.
 - Remember that post and template element writes can create Bricks revisions,
   while global classes, variables, Theme Styles, components, and other global
-  data are not protected by post revisions. Newer versions may expose separate global history; discover and verify that capability rather than assuming it exists. Keep a separate recoverable backup
+  data are not protected by post revisions. Bricks 2.5 provides separate global data revisions for supported resource types; discover availability, retention, and restore scope rather than assuming every global change is covered. Keep a separate recoverable backup
   for global writes.
 
 If an ability is unsupported by the active version or its transport is

@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/guides/best-practices.m
 pageType: "article"
 section: "developer"
 category: "guides"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Please keep the points below in mind when working with Bricks:
 

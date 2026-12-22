@@ -6,27 +6,17 @@ markdownUrl: "https://academy.bricksbuilder.io/integrations/gutenberg/components
 pageType: "article"
 section: "integrations"
 category: "gutenberg"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 https://youtu.be/HPpr1QLwgAk
 
-Most sites built with Bricks follow a simple pattern: you create your pages and templates in Bricks, and write your posts or other content in the block editor (Gutenberg).
+Build a component in Bricks, then make it available as a block in the WordPress block editor. Editors can insert a styled card, testimonial, or call to action and change the values you expose through component properties.
 
-That works well for standard content, but as soon as you need something more custom inside the block editor, like a styled testimonial or a reusable promo block, you quickly run out of options.
-
-We are introducing a new experimental feature called **components as blocks** to bridge this gap. It lets you design blocks in Bricks and make them available directly inside the block editor.
-
-You get the same builder features you already use for pages and templates, while deciding exactly what editors can override through component properties.
-
-This makes it possible to:
-
-- Build custom, styled blocks entirely in Bricks
-- Keep design consistent across your site by updating the component once in Bricks
-- Give editors freedom to customize content inside the block editor while staying within your design system
+The design stays linked to the main component. Updating that component in Bricks updates its block instances across the site.
 
 ## Enable components as blocks
 
-This new feature is currently experimental and disabled by default. You can enable it from the WordPress dashboard under `Bricks → Settings → General → Block editor → Bricks components in the block editor`.
+Components as blocks is experimental and disabled by default. You can enable it from the WordPress dashboard under `Bricks → Settings → General → Block editor → Bricks components in the block editor`.
 
 Three options are available:
 
@@ -45,6 +35,8 @@ When a component is enabled for block editor use, additional block-specific sett
 - **Block category**: Choose which block category the component should appear under inside the block editor.
 - **Block icon**: Select the icon shown in the block picker.
 - **Block preview image**: Set an optional preview image that appears in the block inserter.
+
+The block title comes from the component root element's name. The component description supplies the block description. Use a name editors can recognize, such as **Project enquiry**, and a description that explains when to use it.
 
 ## Insert a component in the block editor
 
@@ -84,7 +76,9 @@ All property types are supported:
 
 Each block instance can have unique property values, while the component design remains consistent.
 
-[Component slots](/builder/features/components/#slots) are not supported in component blocks. The block editor offers no way to add elements to a slot, so a slot stays empty in the editor and on the frontend.
+Since Bricks 2.5, the block toolbar of a selected component block also has a **Component properties** button. It opens a searchable list of the same properties, plus **Variant** when the component has variants. Changes in the toolbar, the sidebar, and on the canvas edit the same block values, so all three stay in sync.
+
+{/* screenshot: Selected component block in the block editor with the Component properties toolbar button open, showing the property search and one property control. */}
 
 ### Repeater rows
 
@@ -92,15 +86,74 @@ Since Bricks 2.5, connected [Repeater properties](/builder/features/components/#
 
 Deleting all rows leaves an empty list for that block instance. Use **Reset** to return to the main component's default rows.
 
+## Edit properties on the canvas {#canvas-editing}
+
+Since Bricks 2.5, you can edit some properties directly in the component preview. Select the component block first, then click the content you want to change.
+
+- **Text**: Click the text and type. Line breaks are not available.
+- **Rich text**: Click the text and type. The inline toolbar offers bold, italic, strikethrough, code, subscript, superscript, and underline.
+- **Image**: Click the image, then click **Select image** or **Replace image** above it to choose a file from the WordPress media library.
+
+{/* screenshot: Selected component block in the block editor with a heading being edited inline on the canvas and the Replace image button shown above an image in the same component. */}
+
+Canvas editing works when one property is connected directly to the text of a Heading, Button, Basic Text, or Rich Text element, or to the image of an Image element. Use the sidebar or the **Component properties** toolbar button instead when:
+
+- More than one property is connected to the same element setting.
+- The value contains dynamic data tags or shortcodes, or the element uses a word limit.
+- The image uses dynamic data.
+- The element is inside a query loop.
+- The rich text contains links, attributes, or block-level markup such as lists or multiple paragraphs.
+
+Other property types, such as Select, Toggle, Link, and Global classes, are always edited in the sidebar or with the **Component properties** toolbar button.
+
+## Fill component slots {#slots}
+
+Since Bricks 2.5, component blocks support [component slots](/builder/features/components/#slots). Blocks you add to a slot render in that slot on the frontend, for that block instance only.
+
+1. Select the component block in the block editor.
+2. Below the component preview, click **Add content to** followed by the slot name, for example **Add content to Actions**. Each slot that does not have a slot area yet gets its own button.
+3. Add regular WordPress blocks inside the slot area, such as paragraphs, images, or buttons.
+
+{/* screenshot: Component block in the block editor with an Actions slot area containing a Buttons block, and an "Add content to" button below for a second, empty slot. */}
+
+Slots use the name you gave them in Bricks. An unnamed slot shows **Component slot**. If the component has several slots, an unnamed slot shows its position instead, for example **Component slot 2**.
+
+Bricks matches slot content to the slot's internal ID, not its name or position. Renaming or reordering slots in the main component keeps the content in place.
+
+If you delete a slot from the main component, its blocks stay in the post and the block editor shows **Slot removed:** followed by the slot name. These blocks are no longer rendered on the frontend. Move them into another slot area to show them again, or delete them.
+
+## Display component blocks in a Bricks template {#frontend-styling}
+
+To display Gutenberg content inside a Bricks Single template:
+
+1. Add a **Post Content** element to the template.
+2. Set its **Data source** to **WordPress**.
+3. Set the template conditions to the posts or pages that should use it.
+4. Save the template, then save or update the post in the WordPress editor.
+
+The Post Content element renders the post's blocks, including Bricks component blocks. Choose **Bricks** as the source only when the post content itself was built with Bricks. See [Post Content](/builder/elements/single/post-content/) for source options.
+
+### External CSS files
+
+Component blocks also work with the **External files** [CSS loading method](/builder/setup/settings/#css-loading-method). Saving a WordPress post containing components generates the required element styles. Bricks loads these styles when the post renders through WordPress-sourced Post Content.
+
+If a component looks unstyled after an update, save the WordPress post and regenerate Bricks CSS files under **Bricks > Settings > Performance**. If the problem remains, check that the uploads directory is writable and clear any cached CSS.
+
 ## Centralized design updates
 
 All block instances remain linked to the main component in Bricks. Any design change you make in Bricks (such as adjusting layout, typography, or spacing) applies site-wide to every instance, including those inside the block editor.
+
+## Buttons and editorial links
+
+A Button inside a component block keeps its Button styling. The default **Theme Styles > Links** selector excludes Bricks Buttons in WordPress Post Content, while ordinary editorial text links still receive Link styles. See [Links and Buttons in WordPress content](/builder/styling/theme-styles/#links-and-buttons) if you need to change that behavior.
+
+![An Atelier North article rendered through a Bricks template, with styled component content and an orange enquiry Button alongside an editorial text link.](imgs/academy25-journal-frontend-1b6154b736.webp)
 
 ## Use cases
 
 - **Reusable design elements**: Insert testimonials, event cards, promo blocks, or signup forms into posts.
 - **Design consistency**: Global updates in Bricks apply throughout your entire site.
-- **Content flexibility**: Editors can update text, images, and toggles per instance without leaving the block editor.
+- **Content flexibility**: Editors can update text, images, and toggles per instance, and add their own blocks to slots, without leaving the block editor.
 - **Workflow separation**: Designers build components in Bricks, editors use them in the block editor.
 
-As this feature is experimental, we would love your feedback on components as blocks specifically, as well as ideas for how Bricks could integrate even smoother with the block editor to support your workflow. Share your thoughts in the [Bricks forum](https://forum.bricksbuilder.io/) or get in touch with us directly via email.
+Report problems with component blocks in the [Bricks forum](https://forum.bricksbuilder.io/), including the Bricks version and whether the issue appears in the block editor, on the frontend, or both.

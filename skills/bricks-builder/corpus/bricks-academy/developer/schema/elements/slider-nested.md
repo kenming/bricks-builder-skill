@@ -1,12 +1,12 @@
 ---
-title: "Slidercarousel Elementbricks (Nestable) Schema"
-description: "Schema for Bricks Slidercarousel elementbricks (Nestable) element"
+title: "Slider (Nestable) Schema"
+description: "Schema for Bricks Slider (Nestable) element"
 canonical: "https://academy.bricksbuilder.io/developer/schema/elements/slider-nested/"
 markdownUrl: "https://academy.bricksbuilder.io/developer/schema/elements/slider-nested.md"
 pageType: "article"
 section: "developer"
 category: "schema"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 import SchemaJson from '../../../../../components/SchemaJson.astro'
 
@@ -45,7 +45,17 @@ import SchemaJson from '../../../../../components/SchemaJson.astro'
 | `autoScrollPauseOnHover` | checkbox | Pause on hover | — |
 | `autoScrollPauseOnFocus` | checkbox | Pause on focus | — |
 | `playbackControl` | checkbox | Show playback control | — |
+| `playbackPauseText` | text | Pause | — |
+| `playbackPlayText` | text | Play | — |
+| `playbackControlTypography` | typography | Typography | `font` on `> .bricks-slider-playback` |
+| `playbackControlBackground` | color | Background | `background-color` on `> .bricks-slider-playback` |
+| `playbackControlBorder` | border | Border | `border` on `> .bricks-slider-playback` |
+| `playbackControlPadding` | dimensions | Padding | `padding` on `> .bricks-slider-playback` |
 | `playbackControlPosition` | select | Position | `position` on `> .bricks-slider-playback` |
+| `playbackControlTop` | number | Top | `top` on `> .bricks-slider-playback`, `bottom` on `> .bricks-slider-playback` |
+| `playbackControlRight` | number | Right | `right` on `> .bricks-slider-playback`, `left` on `> .bricks-slider-playback` |
+| `playbackControlBottom` | number | Bottom | `bottom` on `> .bricks-slider-playback`, `top` on `> .bricks-slider-playback` |
+| `playbackControlLeft` | number | Left | `left` on `> .bricks-slider-playback`, `right` on `> .bricks-slider-playback` |
 | `rewind` | checkbox | Rewind | — |
 | `rewindByDrag` | checkbox | Rewind by drag | — |
 | `rewindSpeed` | number | Speed in ms | — |
@@ -67,13 +77,13 @@ import SchemaJson from '../../../../../components/SchemaJson.astro'
 | `arrowDisabledColor` | color | Color | `color` on `> .splide__arrows > .splide__arrow:disabled`, `fill` on `> .splide__arrows > .splide__arrow:disabled svg` |
 | `arrowDisabledOpacity` | number | Opacity | `opacity` on `> .splide__arrows > .splide__arrow:disabled` |
 | `prevArrow` | icon | Prev arrow | `—` on `> .splide__arrows > .splide__arrow--prev > *` |
-| `prevArrowTop` | number | prevArrowTop | `top` on `> .splide__arrows > .splide__arrow--prev` |
+| `prevArrowTop` | number | Top | `top` on `> .splide__arrows > .splide__arrow--prev` |
 | `prevArrowRight` | number | Right | `right` on `> .splide__arrows > .splide__arrow--prev` |
 | `prevArrowBottom` | number | Bottom | `bottom` on `> .splide__arrows > .splide__arrow--prev` |
 | `prevArrowLeft` | number | Left | `left` on `> .splide__arrows > .splide__arrow--prev` |
 | `prevArrowTransform` | transform | Transform | `transform` on `> .splide__arrows > .splide__arrow--prev` |
 | `nextArrow` | icon | Next arrow | `—` on `> .splide__arrows > .splide__arrow--next > *` |
-| `nextArrowTop` | number | nextArrowTop | `top` on `> .splide__arrows > .splide__arrow--next` |
+| `nextArrowTop` | number | Top | `top` on `> .splide__arrows > .splide__arrow--next` |
 | `nextArrowRight` | number | Right | `right` on `> .splide__arrows > .splide__arrow--next` |
 | `nextArrowBottom` | number | Bottom | `bottom` on `> .splide__arrows > .splide__arrow--next` |
 | `nextArrowLeft` | number | Left | `left` on `> .splide__arrows > .splide__arrow--next` |
@@ -88,7 +98,7 @@ import SchemaJson from '../../../../../components/SchemaJson.astro'
 | `paginationWidthActive` | number | Width | `width` on `> .splide__pagination .splide__pagination__page.is-active` |
 | `paginationColorActive` | color | Color | `color` on `> .splide__pagination .splide__pagination__page.is-active`, `background-color` on `> .splide__pagination .splide__pagination__page.is-active` |
 | `paginationBorderActive` | border | Border | `border` on `> .splide__pagination .splide__pagination__page.is-active` |
-| `paginationTop` | number | paginationTop | `top` on `> .splide__pagination`, `bottom` on `> .splide__pagination` |
+| `paginationTop` | number | Top | `top` on `> .splide__pagination`, `bottom` on `> .splide__pagination` |
 | `paginationRight` | number | Right | `right` on `> .splide__pagination`, `left` on `> .splide__pagination`, `transform` on `> .splide__pagination` |
 | `paginationBottom` | number | Bottom | `bottom` on `> .splide__pagination` |
 | `paginationLeft` | number | Left | `left` on `> .splide__pagination`, `right` on `> .splide__pagination`, `transform` on `> .splide__pagination` |
@@ -102,6 +112,14 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 | `_content` | text | Content | `content` |
 | `_margin` | spacing | Margin | `margin` |
 | `_padding` | spacing | Padding | `padding` |
+| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
+| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
+| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
+| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
+| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
+| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
+| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
+| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
 | `_width` | number | Width | `width` |
 | `_widthMin` | number | Min. width | `min-width` |
 | `_widthMax` | number | Max. width | `max-width` |
@@ -114,6 +132,10 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 | `_right` | number | Right | `right` |
 | `_bottom` | number | Bottom | `bottom` |
 | `_left` | number | Left | `left` |
+| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
+| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
+| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
+| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
 | `_zIndex` | number | Z-index | `z-index` |
 | `_order` | number | _order | `order` |
 | `_display` | select | Display | `display`, `align-items` |

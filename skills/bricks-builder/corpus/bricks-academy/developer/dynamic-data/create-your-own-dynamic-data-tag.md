@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/developer/dynamic-data/create-you
 pageType: "article"
 section: "developer"
 category: "dynamic-data"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 This article is intended for developers who wish to create a custom dynamic data tag within the builder.
 
@@ -109,6 +109,20 @@ function run_my_dd_tag_logic($argument) {
   return $my_value;
 }
 ```
+
+#### Bricks 2.5: Handle only your tag
+
+For sites running Bricks 2.5, you can replace the broad `bricks/dynamic_data/render_tag` registration above with a tag-specific hook:
+
+```php
+add_filter( 'bricks/dynamic_data/render_tag/my_dd_tag', 'get_my_tag_value', 20, 3 );
+```
+
+Keep the `get_my_tag_value()` implementation for the example you chose. The hook name uses only the base tag: both `{my_dd_tag}` and `{my_dd_tag:arg1}` use `bricks/dynamic_data/render_tag/my_dd_tag`. The callback still receives the tag string, including arguments, without outer braces.
+
+A matching tag-specific callback supplies the complete result. Bricks skips the broad render-tag filter and its provider processing, so returning the tag unchanged does not fall back to another provider. Your callback must handle any arguments or modifiers it supports. See [Tag-specific render hooks](/developer/hooks/filters/bricks-dynamic_data-render_tag-tag/) for return values and delegation.
+
+This handles calls to `Providers::render_tag()`, such as single-value image controls. Keep the content filters below for your tag inside text containing other content; inline parsing does not automatically call the tag-specific hook.
 
 #### 2) bricks/dynamic_data/render_content and bricks/frontend/render_data
 

@@ -1,12 +1,12 @@
 ---
 title: "Media Browser"
-description: "Search, upload, organize, inspect, repair, and select WordPress media from the Bricks Builder Browser."
+description: "Search, upload, optimize, organize, inspect, repair, and select WordPress media from the Bricks Builder Browser."
 canonical: "https://academy.bricksbuilder.io/builder/features/media-browser/"
 markdownUrl: "https://academy.bricksbuilder.io/builder/features/media-browser.md"
 pageType: "article"
 section: "builder"
 category: "features"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The **Media Browser**, introduced in Bricks 2.4, adds media selection and management to the [Builder Browser](/builder/features/builder-browser/). It works with attachments in the WordPress Media Library, so files uploaded or edited in either interface remain available in both.
 
@@ -14,7 +14,7 @@ Use the Media Browser to:
 
 - Select files for Image, Image Gallery, Video, Audio, SVG, and File controls.
 - Search and filter attachments by their metadata and file properties.
-- Upload local files or import public files from URLs.
+- Upload local files or import public files from URLs, with optional image optimization.
 - Edit attachment details without leaving the builder.
 - Select multiple attachments for metadata, download, folder, image-size, and deletion actions.
 - Find and resolve common accessibility and file problems with Media Health.
@@ -126,6 +126,32 @@ For custom providers, **No folder assignment** means Bricks has not requested a 
 
 A provider can also exclude an individual folder from automatic upload assignment, for example a virtual grouping called Collections. Uploads queued there show **No folder assignment** and follow the provider's defaults. This does not prevent uploads into its child folders.
 
+### Optimize images before upload
+
+In Bricks 2.5, select an image in the upload queue and turn on **Optimize before upload**. This works with local files and URL imports for static JPEG, PNG, WebP, and AVIF images.
+
+Choose a preset. Bricks uses WebP when the server supports it and otherwise keeps the source format.
+
+| Preset | Quality | Dimensions |
+| --- | ---: | --- |
+| Smallest | 65 | Limits width to 1920 pixels |
+| Balanced (default) | 82 | Keeps original dimensions |
+| High quality | 92 | Keeps original dimensions |
+
+Open **Custom settings** to choose an output format or set a maximum width or height. Bricks preserves the aspect ratio and only resizes images that exceed a limit. The quality slider is available for JPEG, WebP, and AVIF output. For a logo with a transparent background, choose PNG, WebP, or AVIF to preserve transparency.
+
+The preview updates as you change the settings. Drag the divider or focus it and use the arrow keys to compare the original on the left with the optimized image on the right. Choose **Actual size (100%)** to inspect fine details or **Fit to preview** to see the whole image.
+
+Check the file sizes below the preview. If the optimized file is at least 1% smaller, click **Upload optimized**. If the preview shows **No size change** or a larger file, **Upload** uses the original.
+
+<div className="screenshot screenshot--control-panel">
+
+![Upload queue controls showing a WebP filename, Optimize before upload switched on, and the Upload optimized button.](imgs/media-browser-optimize-upload-84f8db853a.webp)
+
+</div>
+
+For a batch, choose **Apply to all images** to copy the settings to the other eligible files. Once an image has a preview, its queue row shows the format and savings (for example, **WEBP −19%**) or **Original**. Click **Upload all** to process optimized uploads one at a time. If you started in a media folder, the uploads go into that folder.
+
 ### Edit uploaded files
 
 After an upload completes, you can edit its title, alternative text, caption, and description. Changes to an individual attachment save after you leave the edited field. Select several completed uploads to apply metadata changes in bulk.
@@ -162,6 +188,21 @@ Metadata changes save when you leave a changed field. Bricks waits for pending s
 The **Decorative** flag classifies an attachment for Media Health and clears its stored alternative text. It does not add `aria-hidden`, change an Image or SVG element's frontend markup, or override an element's custom alternative text. Decide whether an image is decorative in the context where it is used.
 :::
 
+### Optimize an existing image
+
+In Bricks 2.5, open **Attachment details** for a static JPEG, PNG, WebP, or AVIF image and click the **Optimize image** wand in the toolbar. Choose how to save the result before comparing the preview.
+
+- **Copy** creates a separate attachment. For example, to use a WebP version of a JPEG on one page, choose **Copy**, select WebP under **Custom settings**, then click **Create optimized copy**. Select the new attachment on that page. Other pages keep using the JPEG.
+- **Replace** updates the image everywhere the attachment is used. It keeps the attachment ID, file URL, format, and editorial metadata. Review the preview, check the confirmation box, then click **Replace original**.
+
+Both modes require upload permission and permission to edit the attachment. If the preview saves less than 1%, try a lower quality or smaller dimensions before saving.
+
+<div className="screenshot screenshot--control-panel">
+
+![Attachment optimizer with Copy selected and a before-and-after preview showing a 19% size reduction with the Balanced preset.](imgs/media-browser-optimize-existing-95dbcaef64.webp)
+
+</div>
+
 ## Select and manage multiple attachments
 
 In the standalone Media Browser, use the selection controls on attachment cards to start a bulk selection. You can select the current page, then use **Select all matching items** to include every result from the current search and filters. Individual items can still be excluded.
@@ -171,12 +212,21 @@ Available bulk actions depend on your WordPress permissions and the selected att
 - **Edit metadata**: Change selected metadata fields and mark images as decorative.
 - **Download**: Prepare the selected files as an archive.
 - **Move**: Assign the files to a folder when a compatible folder integration is active.
+- **Optimize image** (Bricks 2.5): Create optimized copies or replace the selected images in place.
 - **Regenerate image sizes**: Rebuild registered image sizes for selected images.
 - **Trash** or **Delete permanently**: Remove attachments after a usage review.
 
 Bulk work is processed in batches. If part of an action fails or is interrupted, the results identify completed, skipped, and failed items and offer a retry when the action can continue.
 
 ![](imgs/media-browser-bulk-edit-74f1667ef2.webp)
+
+### Optimize several images
+
+Select attachments in the Media Browser and choose **Optimize image** in the bulk toolbar. Choose **Copy** or **Replace**, pick a preset, and clear the checkbox beside any image you want to exclude. Review the estimated savings before starting. **Replace** requires confirmation because it updates every use of the selected attachments.
+
+![Bulk optimizer with three images selected for copying and an estimated 30% size reduction using the Balanced preset.](imgs/media-browser-optimize-bulk-3b95d00369.webp)
+
+Bricks skips files that save less than 1% and reports unsupported files, including SVGs, GIFs, and animated images. The results show the total size reduction for the processed images. In **Copy** mode, the original files also remain in the library. If processing stops or an image fails, use the retry option to finish the remaining items.
 
 ## Trash and permanent deletion
 
@@ -208,6 +258,8 @@ Deleting an attachment permanently removes its files. Any reference the usage ch
 ## Organize media with folders
 
 Media folders require a compatible integration. Bricks 2.4 includes support for <a href="https://happyfiles.io/" target="_blank" rel="noopener noreferrer">HappyFiles</a>.
+
+To connect your own folder plugin, see [Register a media folder provider](/developer/guides/media-folder-providers/#register-a-provider).
 
 When the integration and your permissions allow it, you can:
 
@@ -287,4 +339,4 @@ The Media Browser follows WordPress attachment capabilities:
 - Trash, restore, and permanent deletion require permission to delete the affected attachments.
 - Site-wide Media Health auditing requires permission to edit attachments uploaded by other users.
 
-Users can inspect attachments they are allowed to see even when they cannot edit or delete them. Bulk actions are only offered when every selected attachment supports the action.
+Users can inspect attachments they are allowed to see even when they cannot edit or delete them. The bulk optimizer checks which files in a mixed selection are eligible.

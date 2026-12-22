@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/features/custom-code.md"
 pageType: "article"
 section: "builder"
 category: "features"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 Bricks allows you to add custom code (CSS, JavaScript, HTML, and PHP) to different parts of your website.
 
@@ -43,23 +43,32 @@ To apply custom CSS and JavaScript to a specific page or template, edit it with 
 
 ## Element-Specific Custom CSS {#custom-css}
 
-![](imgs/bricks-1.9.1-custom-css-root-placeholder-591x1024-8da02b6e02.png)
+Select an element, then open **Style > CSS > Custom CSS**. If the rule should apply to every element with a particular global class, select that class before writing the rule.
 
-Extend the styles of any element and global class by adding your own custom CSS to it.
+| Placeholder | What it targets | Editor shortcut |
+| --- | --- | --- |
+| `%root%` | The element or global class wrapper, even when a child selector or pseudo-class is active. | Type `r`, then press `Tab`. |
+| `%selector%` (Bricks 2.5) | The wrapper plus the selected child selector and pseudo-class. With neither selected, it targets the wrapper. | Type `s`, then press `Tab`. |
 
-First, select the element you want to style. Then open the **Style** tab and expand the **CSS** control group.
-
-Use the `%root%` placeholder to target the element or global class you are currently editing. Bricks automatically converts `%root%` to the element ID or global class selector.
-
-Keyboard shortcut to insert `%root%`: type `r` and press `TAB`.
-
-Example:
+For example, select the `span` child selector on a Basic Text element that contains a span. Enter these rules in **Custom CSS**:
 
 ```css
 %root% {
-  border: 1px solid red;
+  color: firebrick;
+}
+
+%selector% {
+  color: royalblue;
 }
 ```
+
+The text inside the span turns blue. The surrounding text inherits the wrapper’s red color.
+
+![Basic Text with the span selector active. The canvas shows the selected child in blue and the surrounding wrapper text in red.](imgs/custom-css-selected-span-fc508702cc.webp)
+
+To style the span only on hover, select both `span` and `:hover` before entering the `%selector%` rule. For an element with the ID `#intro`, Bricks saves that selector as `#intro span:hover`. You can use either placeholder with CSS Sync on or off.
+
+When upgrading to Bricks 2.5, check any desktop Custom CSS you previously saved under a child selector or pseudo-class. Rules that appeared only in the builder can now affect the frontend, including child-selector rules on component variants.
 
 ### CSS code completion via Emmet
 
@@ -77,7 +86,7 @@ Enable this experimental feature under **Bricks > Settings > Builder > CSS Sync*
 
 Change a supported property in the CSS editor, and its corresponding style control updates automatically. Changes made through a style control are written back to Custom CSS. Unrelated or unsupported CSS remains untouched.
 
-CSS Sync respects the active breakpoint and pseudo-class. If the same property is defined in Custom CSS and a style control, Custom CSS takes precedence in the builder and on the frontend.
+CSS Sync respects the active breakpoint, pseudo-class, and [component variant](/builder/features/components/#variant-classes), including when a global class is active. If the same property is defined in Custom CSS and a style control, Custom CSS takes precedence in the builder and on the frontend.
 
 ## Code Element (PHP, HTML, CSS, JS) {#code-element}
 

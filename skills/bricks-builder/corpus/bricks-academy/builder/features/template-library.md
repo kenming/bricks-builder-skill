@@ -6,8 +6,10 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/features/template-library
 pageType: "article"
 section: "builder"
 category: "features"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
+https://www.youtube.com/watch?v=gbWPw9ebxjQ
+
 In Bricks 2.4, templates are managed inside the Builder Browser. Open it by clicking the folder icon in the builder toolbar.
 
 You can also press `CMD / CTRL + SHIFT + L` to open the Browser on the Templates view if your user has template access.
@@ -23,10 +25,6 @@ All of your own templates are located under the **My Templates** source. You can
 Template Library: My Templates and remote sources
 
 </figcaption>
-
-
-
-https://www.youtube.com/watch?v=gbWPw9ebxjQ
 
 ## Template Sources {#interface}
 

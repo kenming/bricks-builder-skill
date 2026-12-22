@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/features/builder-browser.
 pageType: "article"
 section: "builder"
 category: "features"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The **Builder Browser**, introduced in Bricks 2.4, is the folder popup in the builder toolbar. It brings templates, components, public post types, media, and builder managers into one browser-style popup.
 
@@ -135,6 +135,8 @@ Enable the relevant post type in HappyFiles and give your user folder access. Op
 
 Assigning existing items requires full folder access in HappyFiles, permission to edit that post type, and permission to edit each selected item. Folder management also requires full folder access. If a post type has no folders in the Browser, check that it is enabled in HappyFiles and that your user has access.
 
+For a third-party folder plugin, see [Support posts, pages, and custom post types](/developer/guides/media-folder-providers/#support-posts-pages-and-custom-post-types).
+
 ## Media
 
 The Media view is a media-management workspace for attachments in the WordPress Media Library.
@@ -144,6 +146,7 @@ You can:
 - Search attachment IDs, file names, titles, captions, descriptions, and alternative text.
 - Filter by media type, MIME subtype, uploader, attachment status, upload date, dimensions, file size, missing alternative text, and Media Health status.
 - Upload local files or import public files from URLs.
+- [Optimize images before upload](/builder/features/media-browser/#optimize-images-before-upload) or optimize attachments already in the library, individually or in bulk.
 - Switch between grid, masonry, and list views.
 - Inspect files and edit attachment metadata.
 - Select files across result pages for bulk metadata, download, folder, image-size, and deletion actions.

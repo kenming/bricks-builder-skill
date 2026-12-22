@@ -12,6 +12,8 @@ When adding a custom tag:
 4. Escape or sanitize for the final context.
 5. Test plain text, embedded content, builder preview, and frontend output.
 
+Bricks 2.5 supports a tag-specific single-value render hook, `bricks/dynamic_data/render_tag/{tag}`. When registered, it takes precedence over the broad render-tag filter, even for empty results; it does not replace inline-content handling. Verify the exact base tag, callback arguments, context, and result shape. For delegation, consult the Academy hook page; do not re-enter the same renderer recursively. This dispatch was verified against Bricks 2.5.1.
+
 Do not expose protected post, user, option, or integration data through a tag without an explicit authorization decision.
 
 ## Hooks

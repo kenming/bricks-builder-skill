@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/builder/setup/settings.md"
 pageType: "article"
 section: "builder"
 category: "setup"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The Bricks settings screen (**Bricks > Settings**) is where you configure global options for your entire installation. Every setting documented here maps directly to what you see in the admin screen.
 
@@ -438,9 +438,9 @@ See [Global data revisions](/builder/interface/global-data-history/) for support
 - **Dropdown: Hide dynamic data label**: Hides the human-readable label and shows only the tag key in the dropdown.
 - **Dropdown: Expand panel when dropdown is visible**: Widens the control panel when the dynamic data dropdown is open so more items are visible.
 
-### Global data sync <span title="Experimental">experimental</span>
+### Global data sync
 
-When multiple people work in the builder at the same time, saves can overwrite each other's global class changes. Enabling this syncs global classes on every builder save across all open builder instances.
+Since Bricks 2.5, conflict-safe saving for shared data is always active. The experimental toggle has been removed. Bricks merges changes to different shared items and asks you to resolve competing changes to the same item. See [Saving shared data from multiple Builder sessions](/builder/interface/save-publish/#save-conflicts).
 
 ### CSS Sync <span title="Experimental">experimental</span> {#css-sync}
 

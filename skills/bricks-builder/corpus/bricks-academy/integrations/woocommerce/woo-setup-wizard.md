@@ -6,7 +6,7 @@ markdownUrl: "https://academy.bricksbuilder.io/integrations/woocommerce/woo-setu
 pageType: "article"
 section: "integrations"
 category: "woocommerce"
-lastmod: "2026-11-26T00:53:35.000Z"
+lastmod: "2026-12-21T13:28:00.000Z"
 ---
 The Woo Setup Wizard helps you check, create, and repair the main WooCommerce layouts used by Bricks.
 
@@ -61,6 +61,8 @@ Each area can offer one or more setup types, depending on the selected WooCommer
 
 **Advanced multistep (v2)** is available for Checkout. It creates a Checkout v2 page with a ready-made [multistep checkout structure](/integrations/woocommerce/multistep-checkout-v2/).
 
+Starting in Bricks 2.5, the wizard selects **Standard (v1)** for an area when it recognizes a classic layout, even if advanced modular elements are enabled. For example, it can select **Standard (v1)** for Cart and **Advanced (v2)** for Checkout on the same store. You can select another setup type to review its requirements before running setup.
+
 ## Status checks
 
 The wizard reports missing, incomplete, or incompatible setup details before you run an action.
@@ -80,6 +82,20 @@ Common checks include:
 ![](imgs/woo-setup-wizard-errors-48bc2ca3f4.png)
 
 The wizard does not create or assign missing WooCommerce pages. If a page is not assigned, assign it first in the WooCommerce settings, then return to **Bricks > Woo Setup Wizard**.
+
+### Why does WooCommerce warn that my page is missing a shortcode or block? {#missing-shortcode-or-block-warning}
+
+In **WooCommerce > Status > System status**, you may see a warning such as “Page does not contain the `[woocommerce_cart]` shortcode or the `woocommerce/cart` block.” WooCommerce looks for these in the WordPress page content. A classic Bricks layout can store its shortcode in a **Shortcode** element, and a v2 layout uses Bricks elements to build the page and its states.
+
+Starting in Bricks 2.5, the report can recognize assigned, published Cart, Checkout, and My Account pages built with Bricks.
+
+- A classic Cart page can appear as **Cart (Bricks v1)** if WooCommerce would otherwise show the warning and the Bricks layout contains the expected shortcode in a **Shortcode** element.
+- A Cart v2 page can appear as **Cart (Bricks v2)** if advanced modular elements are enabled and the layout passes the wizard’s v2 page checks.
+
+Both labels also appear in the text copied with **Copy for support**. WooCommerce can still warn about unassigned or unpublished pages and incomplete v2 layouts.
+
+1. Go to **Bricks > Woo Setup Wizard**, open the affected area, and select the setup type that matches your layout. Check whether it shows **Ready** and review any warnings before running setup.
+2. Confirm the assigned page is published, then open it on the frontend. For Cart, add a product and then remove it to check the filled and empty states. For Checkout, open the page with a product in the cart. For My Account, check the sign-in form while logged out, then sign in to check the account dashboard.
 
 ## What setup can change
 
